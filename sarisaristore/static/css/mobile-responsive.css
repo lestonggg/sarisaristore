@@ -1,0 +1,1892 @@
+/* ========================================
+   MOBILE-RESPONSIVE.CSS — All Mobile &
+   Tablet Breakpoint Overrides
+   ========================================
+
+   LOAD ORDER : 13 of 13 (loaded LAST in dashboard.html)
+   USED BY    : dashboard.html
+   RENDERED ON: Every page — but rules only activate when the
+                viewport is ≤ 1200 px (tablets and phones).
+   JS MODULES : None directly — purely CSS @media queries that
+                override the desktop styles defined in files 1–12.
+
+   PURPOSE
+   -------
+   Single source of truth for ALL responsive / mobile overrides.
+   Loaded last so it can override every other stylesheet.
+   Contains @media queries from 1200 px down to 360 px, plus
+   special queries for landscape, print, reduced-motion, and
+   safe-area insets (iPhone notch).
+
+   The file is organised by PAGE / COMPONENT so you can find
+   mobile tweaks for any section quickly:
+
+   SECTIONS INSIDE  (≈ 1791 lines)
+   --------------------------------
+    1. GLOBAL MOBILE FIXES        — .page-container max-width,
+                                     padding at ≤ 1200 px
+    2. NAVIGATION MOBILE          — .top-nav stacks vertically,
+                                     .nav-links wrap, brand shrinks
+                                     at ≤ 768 px and ≤ 480 px
+    3. DARK MODE NAV MOBILE       — dark-mode nav shadow overrides
+                                     for mobile breakpoints
+    4. INVENTORY PAGE MOBILE      — .inventory-table collapses to
+                                     stacked cards, .add-product-form
+                                     goes single-column at ≤ 768 px
+    5. PRICE LIST PAGE MOBILE     — .price-table becomes card-based,
+                                     category chips scroll horizontally
+    6. DEBTORS PAGE MOBILE        — debtor cards stack, amounts
+                                     resize at ≤ 768 px and ≤ 480 px
+    7. FLOATING CART MOBILE       — #floatingCart repositions,
+                                     shrinks at ≤ 768 px
+    8. CART PANEL MOBILE          — #searchPanel goes full-width
+                                     at ≤ 768 px and ≤ 480 px
+    9. TOUCH ACTIONS              — -webkit-overflow-scrolling,
+                                     tap highlight removal
+   10. SAFE AREA INSETS           — env(safe-area-inset-*) for
+                                     iPhones with notch / home bar
+   11. UTILITY FIXES              — misc small-screen helpers
+   12. SEARCH BAR MOBILE          — search input full-width
+   13. VERY SMALL PHONES (≤ 360px)— extreme compact layout
+   14. LANDSCAPE MODE             — height-based adjustments for
+                                     phones in landscape orientation
+   15. PRINT STYLES               — @media print hides nav, cart,
+                                     dark-mode-toggle for clean print
+   16. REDUCED MOTION             — @media (prefers-reduced-motion)
+                                     disables animations system-wide
+   17. MOBILE TRANSITION ANIMATIONS — @keyframes definitions:
+                                       fadeInUp, slideInRight,
+                                       scaleIn (for cards, buttons,
+                                       modals entering the viewport)
+   18. DARK MODE MOBILE SPECIFICS — extra dark-mode tweaks that
+                                     only apply at mobile widths
+   19. MOBILE NEOMORPHISM         — softened neomorphism shadows
+                                     on small screens (less dramatic
+                                     depth to save visual space)
+
+   BREAKPOINT LADDER
+   -----------------
+   1200 px — tablets landscape / small laptops
+    991 px — tablets portrait
+    768 px — large phones / small tablets  ← MAJOR breakpoint
+    576 px — phones
+    480 px — small phones                  ← MAJOR breakpoint
+    380 px — very narrow phones
+    360 px — smallest supported width
+
+   ======================================== */
+
+/* ============================================================
+   SECTION 1: GLOBAL MOBILE FIXES
+   ============================================================ */
+
+/* GLOBAL MOBILE FIXES */
+@media (max-width: 1200px) {
+    .page-container {
+        max-width: 100% !important;
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    * {
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+
+    body {
+        overflow-x: hidden !important;
+    }
+
+    main,
+    section,
+    .page,
+    .page-container {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Bottom padding for fixed indicator and cart button */
+    .page-container {
+        padding-bottom: 100px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+
+    .page-container {
+        padding: 1rem !important;
+    }
+
+    /* HIDE MAIN CONTENT WHEN CART IS OPEN ON MOBILE */
+    body.cart-open main,
+    body.cart-open section:not(.search-panel),
+    body.cart-open .page:not(.search-panel),
+    body.cart-open nav:not(.search-panel) {
+        pointer-events: none;
+        visibility: hidden;
+    }
+}
+
+/* ============================================================
+   SECTION 2: NAVIGATION - MOBILE (FIXED AT TOP)
+   Overrides navigations.css for screens ≤ 968 px.
+   Stacks nav-links vertically, shrinks brand, adds touch targets.
+   ============================================================ */
+@media (max-width: 968px) {
+    .top-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 99999 !important;
+        padding: 10px !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        background: linear-gradient(135deg, #87B382 0%, #689962 100%) !important;
+    }
+
+    .nav-brand {
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+        justify-content: center !important;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+    .nav-links button {
+        font-size: 11px !important;
+        padding: 10px 8px !important;
+        white-space: nowrap !important;
+        min-height: 44px !important;
+        touch-action: manipulation !important;
+        background: linear-gradient(145deg, #6BA36B, #5D945D) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 10px !important;
+        
+        /* Neomorphism - Raised/Extruded Effect */
+        box-shadow: 
+            4px 4px 10px rgba(0, 0, 0, 0.2),
+            -4px -4px 10px rgba(255, 255, 255, 0.3),
+            inset 1px 1px 2px rgba(255, 255, 255, 0.15),
+            inset -1px -1px 2px rgba(0, 0, 0, 0.05) !important;
+        
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .nav-links button:active {
+        transform: scale(0.97) !important;
+        box-shadow: 
+            2px 2px 5px rgba(0, 0, 0, 0.15),
+            -2px -2px 5px rgba(255, 255, 255, 0.2),
+            inset 2px 2px 4px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .nav-links button.active {
+        background: linear-gradient(145deg, #A8D5A8, #98C698) !important;
+        color: #1a3a1a !important;
+        font-weight: 700 !important;
+        
+        /* Neomorphism - Inset/Pressed Effect */
+        box-shadow: 
+            inset 3px 3px 8px rgba(0, 0, 0, 0.15),
+            inset -3px -3px 8px rgba(255, 255, 255, 0.15),
+            0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .btn-logout {
+        background: linear-gradient(135deg, #e63946 0%, #d62839 100%) !important;
+        color: white !important;
+    }
+
+    .nav-links a {
+        display: contents;
+    }
+
+    .page-container {
+        padding-top: 140px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 99999 !important;
+    }
+
+    .page-container {
+        padding-top: 150px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 99999 !important;
+        padding: 8px !important;
+        gap: 6px !important;
+    }
+
+    .nav-links {
+        gap: 5px !important;
+    }
+
+    .nav-links button {
+        font-size: 10px !important;
+        padding: 8px 6px !important;
+    }
+
+    .page-container {
+        padding-top: 145px !important;
+    }
+}
+
+/* ============================================================
+   SECTION 3: DARK MODE NAVIGATION - MOBILE
+   Green gradient nav + neomorphism shadows for dark-mode
+   on screens ≤ 968 px.
+   ============================================================ */
+@media (max-width: 968px) {
+    body.dark-mode .top-nav {
+        background: linear-gradient(135deg, #2d4a3e 0%, #1e3a2f 100%) !important;
+    }
+
+    body.dark-mode .nav-links button {
+        background: linear-gradient(145deg, #3a4f3e, #2d4035) !important;
+        color: #e8f5e9 !important;
+        
+        /* Neomorphism - Raised/Extruded Effect for dark mode */
+        box-shadow: 
+            4px 4px 10px rgba(0, 0, 0, 0.4),
+            -4px -4px 10px rgba(255, 255, 255, 0.08),
+            inset 1px 1px 2px rgba(255, 255, 255, 0.1),
+            inset -1px -1px 2px rgba(0, 0, 0, 0.3) !important;
+        
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    body.dark-mode .nav-links button:active {
+        transform: scale(0.97) !important;
+        box-shadow: 
+            2px 2px 5px rgba(0, 0, 0, 0.3),
+            -2px -2px 5px rgba(255, 255, 255, 0.05),
+            inset 2px 2px 4px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    body.dark-mode .nav-links button.active {
+        background: linear-gradient(145deg, #5a7a5f, #4a6a4f) !important;
+        color: #f0f8f0 !important;
+        font-weight: 700 !important;
+        
+        /* Neomorphism - Inset/Pressed Effect for dark mode */
+        box-shadow: 
+            inset 3px 3px 8px rgba(0, 0, 0, 0.3),
+            inset -3px -3px 8px rgba(255, 255, 255, 0.05),
+            0 2px 4px rgba(0, 0, 0, 0.2) !important;
+        
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+    }
+}
+
+/* ============================================================
+   SECTION 4: INVENTORY PAGE - MOBILE
+   Overrides tables-forms.css: collapses .inventory-table rows
+   into stacked cards, makes .add-product-form single-column.
+   ============================================================ */
+@media (max-width: 768px) {
+    .category-card-modern {
+        padding: 20px !important;
+    }
+
+    .category-card-modern>div:first-child {
+        font-size: 80px !important;
+    }
+
+    .category-card-modern h3 {
+        font-size: 16px !important;
+    }
+
+    .category-card-modern>div:last-child>div {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    #inventoryContent .add-debtor-form,
+    div[style*="grid-template-columns: 2fr 1fr 1fr 1fr auto"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .inventory-table-modern {
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    .inventory-table-modern thead {
+        display: none !important;
+    }
+
+    .inventory-table-modern tbody {
+        display: block !important;
+    }
+
+    .inventory-table-modern tr {
+        display: block !important;
+        margin-bottom: 16px !important;
+        border: 2px solid #E5E7EB !important;
+        border-radius: 16px !important;
+        padding: 18px !important;
+        background: white !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .inventory-table-modern td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 10px 4px !important;
+        border: none !important;
+        border-bottom: 1px solid #f0f0f0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .inventory-table-modern td:last-child {
+        border-bottom: none !important;
+    }
+
+    /* Force ALL content inside td to be visible */
+    .inventory-table-modern td > * {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .inventory-table-modern td::before {
+        font-weight: 700;
+        color: #6B7280;
+        font-size: 12px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        min-width: 65px;
+        margin-right: 12px;
+    }
+
+    .inventory-table-modern td:nth-child(1)::before {
+        content: "Product";
+    }
+
+    .inventory-table-modern td:nth-child(2)::before {
+        content: "Cost";
+    }
+
+    .inventory-table-modern td:nth-child(3)::before {
+        content: "Price";
+    }
+
+    .inventory-table-modern td:nth-child(4)::before {
+        content: "Quantity";
+    }
+
+    .inventory-table-modern td:nth-child(5)::before {
+        content: "Value";
+    }
+
+    .inventory-table-modern td:nth-child(6)::before {
+        content: "Actions";
+    }
+
+    .inventory-table-modern td > span,
+    .inventory-table-modern td > strong {
+        text-align: right !important;
+        color: inherit !important;
+    }
+
+    /* Product name */
+    .inventory-table-modern td:nth-child(1) strong {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #3e5235 !important;
+    }
+
+    /* Cost price */
+    .inventory-table-modern td:nth-child(2) span {
+        color: #a44a3f !important;
+    }
+
+    /* Selling price */
+    .inventory-table-modern td:nth-child(3) span {
+        color: #5a7a5e !important;
+    }
+
+    /* Stock value */
+    .inventory-table-modern td:nth-child(5) span {
+        color: #5a7a5e !important;
+    }
+
+    /* Quantity controls */
+    .inventory-table-modern td > div {
+        display: flex !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .qty-input-modern {
+        width: 60px !important;
+        padding: 8px !important;
+    }
+
+    .btn-qty-modern {
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .btn-delete-modern {
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    /* Low stock & out of stock card styles */
+    .inventory-table-modern tr.low-stock-modern {
+        background: rgba(246, 244, 210, 0.5) !important;
+    }
+
+    .inventory-table-modern tr.out-of-stock-modern {
+        background: rgba(241, 156, 121, 0.15) !important;
+    }
+
+    /* Dark mode inventory cards */
+    body.dark-mode .inventory-table-modern tr {
+        background: #1a202c !important;
+        border-color: #2d3748 !important;
+    }
+
+    body.dark-mode .inventory-table-modern td {
+        border-bottom-color: #2d3748 !important;
+    }
+
+    body.dark-mode .inventory-table-modern td:nth-child(1) strong {
+        color: #e2e8f0 !important;
+    }
+}
+
+/* ============================================================
+   SECTION 5: PRICE LIST PAGE - MOBILE
+   Overrides tables-forms.css: collapses .price-table into
+   stacked cards, makes category chips scroll horizontally.
+   ============================================================ */
+@media (max-width: 768px) {
+    .price-category-card-modern {
+        padding: 20px !important;
+    }
+
+    /* Category cards grid - stack on mobile */
+    .category-card-debtor {
+        min-width: 0 !important;
+    }
+
+    /* Table container - allow overflow for card layout */
+    .table-container {
+        overflow: visible !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+    /* Wrapper div with inline overflow:hidden - override */
+    div[style*="overflow: hidden"][style*="border-radius: 16px"] {
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .price-table-modern {
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    .price-table-modern thead {
+        display: none !important;
+    }
+
+    .price-table-modern tbody {
+        display: block !important;
+    }
+
+    .price-table-modern tr {
+        display: block !important;
+        margin-bottom: 16px !important;
+        border: 2px solid #E5E7EB !important;
+        border-radius: 16px !important;
+        padding: 18px !important;
+        background: white !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .price-table-modern tr:hover {
+        background: white !important;
+    }
+
+    .price-table-modern td {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 10px 4px !important;
+        border: none !important;
+        border-bottom: 1px solid #f0f0f0 !important;
+        text-align: right !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .price-table-modern td:last-child {
+        border-bottom: none !important;
+    }
+
+    .price-table-modern td::before {
+        font-weight: 700;
+        color: #6B7280;
+        font-size: 12px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        margin-right: 12px;
+        min-width: 60px;
+    }
+
+    /* Force ALL content inside td to be visible */
+    .price-table-modern td > * {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex-shrink: 0 !important;
+    }
+
+    .price-table-modern td:nth-child(1)::before {
+        content: "Product";
+    }
+
+    .price-table-modern td:nth-child(2)::before {
+        content: "Cost";
+    }
+
+    .price-table-modern td:nth-child(3)::before {
+        content: "Price";
+    }
+
+    .price-table-modern td:nth-child(4)::before {
+        content: "Profit";
+    }
+
+    .price-table-modern td:nth-child(5)::before {
+        content: "Margin";
+    }
+
+    .price-table-modern td:nth-child(6)::before {
+        content: "Stock";
+    }
+
+    /* Product name - first cell full width */
+    .price-table-modern td:nth-child(1) {
+        padding-bottom: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .price-table-modern td:nth-child(1) strong,
+    .price-table-modern .product-name {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #3e5235 !important;
+    }
+
+    /* Price inputs - responsive width on mobile */
+    .price-input,
+    .price-table-modern .cost-input,
+    .price-table-modern .sell-input {
+        width: 120px !important;
+        max-width: 50vw !important;
+        min-height: 44px !important;
+        padding: 10px 12px !important;
+        font-size: 16px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Profit and margin badges */
+    .profit-badge,
+    .margin-badge {
+        font-size: 14px !important;
+        padding: 6px 12px !important;
+    }
+
+    .stock-text {
+        font-size: 14px !important;
+    }
+
+    /* Back button */
+    .back-btn {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* Page header flex - stack on mobile */
+    #priceListContent > div:first-child {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+
+    /* Pro tip box */
+    .pro-tip-box {
+        padding: 15px !important;
+    }
+
+    .pro-tip-box span[style*="font-size: 32px"] {
+        font-size: 24px !important;
+    }
+
+    /* Stats cards in price detail view */
+    .debtor-stat-card {
+        padding: 14px 16px !important;
+    }
+
+    /* Add bottom padding for fixed indicator */
+    #priceListContent {
+        padding-bottom: 100px !important;
+    }
+
+    /* Dark mode price table cards */
+    body.dark-mode .price-table-modern tr {
+        background: #1a202c !important;
+        border-color: #2d3748 !important;
+    }
+
+    body.dark-mode .price-table-modern td {
+        border-bottom-color: #2d3748 !important;
+    }
+
+    body.dark-mode .price-table-modern .product-name {
+        color: #e2e8f0 !important;
+    }
+}
+
+/* ============================================================
+   SECTION 6: DEBTORS PAGE - MOBILE
+   Stacks debtor cards, resizes amounts & badges at ≤ 768/480 px.
+   ============================================================ */
+@media (max-width: 768px) {
+    .debtors-summary-cards {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .summary-card {
+        padding: 20px !important;
+    }
+
+    .card-icon {
+        font-size: 2rem !important;
+        margin-right: 15px !important;
+    }
+
+    .card-value {
+        font-size: 1.5rem !important;
+    }
+
+    .add-debtor-form {
+        flex-direction: column !important;
+    }
+
+    .input-with-icon {
+        min-width: 100% !important;
+    }
+
+    .product-selector-panel {
+        padding: 15px !important;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr !important;
+        max-height: 300px !important;
+    }
+
+    .product-loan-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px;
+    }
+
+    .product-loan-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .debtors-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .debtor-card {
+        padding: 15px !important;
+    }
+
+    .debtor-name {
+        font-size: 1rem !important;
+    }
+
+    .debtor-amount {
+        font-size: 1.5rem !important;
+    }
+
+    .debtor-actions {
+        flex-direction: column !important;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   SECTION 7: FLOATING CART - MOBILE
+   Repositions & shrinks #floatingCart button on phones.
+   ============================================================ */
+@media (max-width: 768px) {
+    .floating-cart {
+        bottom: 15px;
+        right: 15px;
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+        touch-action: manipulation;
+    }
+
+    .cart-count {
+        top: -5px;
+        right: -5px;
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    .search-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        right: 0 !important;
+        border-radius: 0 !important;
+        position: fixed !important;
+        height: 100vh !important;
+        left: 0 !important;
+        top: 0 !important;
+        z-index: 9999 !important;
+        overflow-y: auto !important;
+        /* Allow transitions to work - don't override opacity or transform */
+    }
+    
+    /* Ensure panel still has flex layout when open */
+    .search-panel.open {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .search-panel-header {
+        padding: 15px !important;
+    }
+
+    .search-panel-header h2 {
+        font-size: 1.2rem !important;
+    }
+
+    .search-section {
+        padding: 15px !important;
+    }
+
+    .cart-section {
+        padding: 15px !important;
+    }
+
+    .cart-item {
+        display: block !important;
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .cart-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .cart-item-name {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .cart-item-details {
+        margin-bottom: 10px;
+        font-size: 13px;
+        color: #666;
+    }
+
+    .cart-item>div:last-child {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .cart-item-controls {
+        display: flex !important;
+        gap: 8px !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+    }
+
+    .qty-input-cart {
+        width: 60px !important;
+        text-align: center !important;
+        font-size: 16px !important;
+        padding: 8px 4px !important;
+    }
+
+    .btn-qty-round {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 18px !important;
+        flex-shrink: 0 !important;
+        touch-action: manipulation !important;
+    }
+
+    .cart-item-subtotal {
+        flex-shrink: 0 !important;
+        text-align: right !important;
+    }
+
+    .subtotal-amount {
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        color: #27AE60 !important;
+    }
+}
+
+/* ============================================================
+   SECTION 8: MODAL/DIALOG - MOBILE
+   Overrides dialog overlay + dialog-box sizing for phones.
+   ============================================================ */
+@media (max-width: 600px) {
+    .custom-confirm-modal,
+    .modern-alert-box,
+    #customDialogOverlay .dialog-box {
+        width: 95% !important;
+        max-width: none !important;
+        margin: 10px !important;
+    }
+
+    .confirm-header,
+    #customDialogOverlay .dialog-box {
+        padding: 20px !important;
+    }
+
+    .confirm-body,
+    .modern-alert-message {
+        padding: 20px !important;
+    }
+
+    .confirm-actions,
+    .dialog-buttons {
+        flex-direction: column !important;
+        padding: 0 20px 20px 20px !important;
+        gap: 10px !important;
+    }
+
+    .confirm-btn,
+    .dialog-btn,
+    .modern-alert-btn {
+        width: 100% !important;
+    }
+
+    .confirm-icon,
+    .dialog-icon {
+        font-size: 2rem !important;
+    }
+
+    .confirm-title,
+    .dialog-title {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* ============================================================
+   SECTION 9: TOUCH ACTIONS
+   Better scroll, removes tap highlight, adds momentum scroll.
+   ============================================================ */
+button,
+.btn,
+.modern-btn,
+.action-btn,
+.btn-qty-modern,
+.btn-qty-round,
+.btn-qty-small,
+.floating-cart,
+.category-card-modern,
+.price-category-card-modern,
+.debtor-card,
+.nav-links button,
+.cart-item,
+.search-result-item {
+    touch-action: manipulation !important;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.cart-item-name,
+.debtor-name,
+p,
+span {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+button,
+.btn,
+.modern-btn {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ============================================================
+   SECTION 10: SAFE AREA INSETS
+   Padding for iPhone notch / home bar via env(safe-area-inset-*).
+   ============================================================ */
+@supports (padding: max(0px)) {
+    .floating-cart {
+        bottom: max(15px, env(safe-area-inset-bottom, 15px));
+    }
+
+    /* Safe area for fixed nav on notched phones */
+    .top-nav {
+        padding-top: max(10px, env(safe-area-inset-top, 10px));
+    }
+}
+
+/* ============================================================
+   SECTION 11: UTILITY FIXES
+   Misc small-screen helper overrides.
+   ============================================================ */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    div[style*="grid-template-columns: repeat(auto-fit"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .debtor-name,
+    .product-name,
+    strong {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+
+    button,
+    .btn,
+    .modern-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .product-grid,
+    .debtors-grid,
+    .inventory-table-modern {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ============================================================
+   SECTION 12: SEARCH BAR MOBILE
+   Search input goes full-width at ≤ 768 px.
+   ============================================================ */
+@media (max-width: 768px) {
+    #inventorySearchInput,
+    #priceSearchInput,
+    #generalSearch {
+        font-size: 16px !important;
+        padding: 12px 45px 12px 40px !important;
+    }
+
+    #inventorySearchInput+button,
+    #priceSearchInput+button {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.9rem !important;
+    }
+
+    div[style*="max-width: 500px"] {
+        max-width: 100% !important;
+    }
+}
+
+/* ============================================================
+   SECTION 13: VERY SMALL PHONES (≤ 360 px)
+   Extreme compact layout for the narrowest devices.
+   ============================================================ */
+@media (max-width: 375px) {
+    body {
+        font-size: 13px;
+    }
+
+    .card-value {
+        font-size: 1.3rem !important;
+    }
+
+    .debtor-amount,
+    .total-amount,
+    .subtotal-amount {
+        font-size: 1.2rem !important;
+    }
+
+    .modern-btn,
+    .action-btn {
+        padding: 10px 14px !important;
+        font-size: 0.9rem !important;
+    }
+
+    h2,
+    .section-header {
+        font-size: 1.1rem !important;
+    }
+
+    .page-container {
+        padding-top: 140px !important;
+    }
+}
+
+/* ============================================================
+   SECTION 14: LANDSCAPE MODE
+   Height-based adjustments for phones rotated to landscape.
+   ============================================================ */
+@media (max-width: 968px) and (orientation: landscape) {
+    .nav-links {
+        justify-content: center !important;
+    }
+
+    .debtors-summary-cards,
+    div[style*="grid-template-columns: repeat(auto-fit"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ============================================================
+   SECTION 15: PRINT STYLES
+   @media print — hides nav, cart, dark-mode-toggle for
+   a clean ink-friendly printout.
+   ============================================================ */
+@media print {
+    .top-nav,
+    .floating-cart,
+    .search-panel,
+    button,
+    .btn,
+    .modern-btn {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .debtor-card,
+    .summary-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================================
+   SECTION 16: REDUCED MOTION
+   @media (prefers-reduced-motion) — disables all transitions
+   and animations system-wide for accessibility.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   SECTION 17: MOBILE TRANSITION ANIMATIONS
+   Smooth page transitions, card entrances, and tap feedback.
+   @keyframes: fadeInUp, slideInRight, scaleIn.
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* --- PAGE TRANSITION: fade + slide up --- */
+    .page {
+        display: none;
+    }
+
+    .page.active-page {
+        display: block;
+        animation: mobilePageIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes mobilePageIn {
+        0% {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* --- STAGGERED CARD ENTRANCE --- */
+    .inv-card,
+    .pl-card,
+    .debtor-card,
+    .summary-card,
+    .sale-card,
+    .category-card-modern,
+    .price-category-card-modern,
+    .best-seller-card,
+    .modal-summary-card,
+    .stylish-card,
+    .debtors-summary-cards .summary-card {
+        animation: mobileCardUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Stagger via nth-child */
+    .inv-card:nth-child(1), .pl-card:nth-child(1), .debtor-card:nth-child(1), .summary-card:nth-child(1), .sale-card:nth-child(1) { animation-delay: 0.03s; }
+    .inv-card:nth-child(2), .pl-card:nth-child(2), .debtor-card:nth-child(2), .summary-card:nth-child(2), .sale-card:nth-child(2) { animation-delay: 0.06s; }
+    .inv-card:nth-child(3), .pl-card:nth-child(3), .debtor-card:nth-child(3), .summary-card:nth-child(3), .sale-card:nth-child(3) { animation-delay: 0.09s; }
+    .inv-card:nth-child(4), .pl-card:nth-child(4), .debtor-card:nth-child(4), .sale-card:nth-child(4) { animation-delay: 0.12s; }
+    .inv-card:nth-child(5), .pl-card:nth-child(5), .debtor-card:nth-child(5), .sale-card:nth-child(5) { animation-delay: 0.15s; }
+    .inv-card:nth-child(6), .pl-card:nth-child(6), .debtor-card:nth-child(6), .sale-card:nth-child(6) { animation-delay: 0.18s; }
+    .inv-card:nth-child(7), .pl-card:nth-child(7), .sale-card:nth-child(7) { animation-delay: 0.21s; }
+    .inv-card:nth-child(8), .pl-card:nth-child(8), .sale-card:nth-child(8) { animation-delay: 0.24s; }
+    .inv-card:nth-child(9), .pl-card:nth-child(9) { animation-delay: 0.27s; }
+    .inv-card:nth-child(10), .pl-card:nth-child(10) { animation-delay: 0.30s; }
+    .inv-card:nth-child(n+11) { animation-delay: 0.33s; }
+    .pl-card:nth-child(n+11) { animation-delay: 0.33s; }
+
+    @keyframes mobileCardUp {
+        0% {
+            opacity: 0;
+            transform: translateY(24px) scale(0.97);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* --- SECTION HEADERS slide in from left --- */
+    .main-page-header,
+    .page-header,
+    .section-header,
+    .paid-header-row,
+    .add-debtor-section h3,
+    .debts-section h3 {
+        animation: mobileSlideRight 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes mobileSlideRight {
+        0% {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* --- STAT CARDS: scale pop --- */
+    .debtors-summary-cards .summary-card:nth-child(1) { animation: mobilePopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both; }
+    .debtors-summary-cards .summary-card:nth-child(2) { animation: mobilePopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both; }
+    .debtors-summary-cards .summary-card:nth-child(3) { animation: mobilePopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.19s both; }
+
+    @keyframes mobilePopIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* --- BUTTON TAP FEEDBACK --- */
+    .modern-btn,
+    .action-btn,
+    .btn-mark-paid,
+    .btn-delete-debtor,
+    .btn-delete-modern,
+    .btn-qty-modern,
+    .neo-btn-primary,
+    .neo-btn-secondary,
+    .btn-clear-paid,
+    .nav-links button,
+    .btn-logout {
+        transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), 
+                    box-shadow 0.15s ease,
+                    background 0.2s ease !important;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .modern-btn:active,
+    .action-btn:active,
+    .btn-mark-paid:active,
+    .btn-delete-debtor:active,
+    .btn-delete-modern:active,
+    .neo-btn-primary:active,
+    .neo-btn-secondary:active,
+    .btn-clear-paid:active {
+        transform: scale(0.94) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    }
+
+    .btn-qty-modern:active {
+        transform: scale(0.88) !important;
+    }
+
+    .nav-links button:active,
+    .btn-logout:active {
+        transform: scale(0.93) !important;
+    }
+
+    /* --- INVENTORY / PRICE LIST CARDS: tap ripple --- */
+    .inv-card,
+    .pl-card {
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.2s ease !important;
+    }
+
+    .inv-card:active,
+    .pl-card:active {
+        transform: scale(0.98) !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+    }
+
+    /* --- DEBTOR CARD tap --- */
+    .debtor-card {
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.2s ease !important;
+    }
+
+    .debtor-card:active {
+        transform: scale(0.98) !important;
+    }
+
+    /* --- FORM INPUTS: focus glow --- */
+    .modern-input:focus,
+    .search-input:focus,
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+        transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+        box-shadow: 0 0 0 3px rgba(135, 179, 130, 0.2) !important;
+    }
+
+    /* --- FLOATING CART: entrance bounce (already has float, enhance tap) --- */
+    #floatingCart:active {
+        transform: scale(0.88) !important;
+        animation: none !important;
+    }
+
+    /* --- MODAL / OVERLAY ENTRANCE --- */
+    .date-modal-overlay,
+    .modern-alert-overlay,
+    .modern-confirm-overlay,
+    .dialog-overlay {
+        animation: mobileFadeIn 0.25s ease forwards;
+    }
+
+    .date-modal-box,
+    .modern-alert-box,
+    .modern-confirm-box,
+    .dialog-box {
+        animation: mobileModalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes mobileFadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    @keyframes mobileModalPop {
+        0% {
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    /* --- CALENDAR DAY CELLS: subtle hover/tap --- */
+    .calendar-day {
+        transition: transform 0.15s ease, background 0.2s ease !important;
+    }
+
+    .calendar-day:active {
+        transform: scale(0.92) !important;
+    }
+
+    /* --- ADD PRODUCT FORM: slide down reveal --- */
+    .add-product-form,
+    .product-selector-panel {
+        animation: mobileSlideDown 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes mobileSlideDown {
+        0% {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* --- BADGE / PILL POP --- */
+    .status-badge,
+    .stock-badge,
+    .badge-paid,
+    .badge-unpaid,
+    .auto-delete-countdown {
+        animation: mobileBadgePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+
+    @keyframes mobileBadgePop {
+        0% {
+            opacity: 0;
+            transform: scale(0.7);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* --- SMOOTH SCROLL BEHAVIOR --- */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* --- NAV BUTTON ACTIVE INDICATOR SLIDE --- */
+    .nav-links button.active {
+        transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+}
+
+/* ============================================================
+   SECTION 18: DARK MODE - MOBILE
+   Extra dark-mode colour tweaks that only apply at ≤ 768 px.
+   ============================================================ */
+@media (max-width: 768px) {
+    body.dark-mode {
+        background-color: #0f0f0f;
+    }
+
+    body.dark-mode .btn-qty-round.btn-qty-minus {
+        background: #374151 !important;
+        border-color: #4b5563 !important;
+        color: #e5e7eb !important;
+    }
+
+    body.dark-mode .btn-qty-round.btn-qty-plus {
+        background: #10b981 !important;
+        border-color: #059669 !important;
+        color: white !important;
+    }
+
+    body.dark-mode .qty-input-cart,
+    body.dark-mode input[type="number"],
+    body.dark-mode input[type="text"],
+    body.dark-mode .modern-input {
+        background: #374151 !important;
+        border-color: #4b5563 !important;
+        color: #e5e7eb !important;
+    }
+
+    body.dark-mode .cart-item {
+        background: #1f2937 !important;
+        border-color: #374151 !important;
+    }
+
+    body.dark-mode .cart-item-name {
+        color: #e5e7eb !important;
+    }
+
+    body.dark-mode .subtotal-amount {
+        color: #10b981 !important;
+    }
+
+    body.dark-mode .search-panel {
+        background: #1f2937 !important;
+        border-left: 1px solid #374151 !important;
+    }
+
+    body.dark-mode .search-panel-header {
+        background: #374151 !important;
+    }
+
+    body.dark-mode .search-panel-header h2 {
+        color: #e2e8f0 !important;
+    }
+
+    body.dark-mode .search-input,
+    body.dark-mode #generalSearch {
+        background: #2d3748 !important;
+        border-color: #4a5568 !important;
+        color: #e2e8f0 !important;
+    }
+
+    body.dark-mode .inventory-table-modern tr,
+    body.dark-mode .price-table-modern tr {
+        background: #1a202c !important;
+        border-color: #2d3748 !important;
+    }
+
+    body.dark-mode .inventory-table-modern td,
+    body.dark-mode .price-table-modern td {
+        color: #e2e8f0 !important;
+    }
+
+    body.dark-mode .category-card-modern,
+    body.dark-mode .price-category-card-modern,
+    body.dark-mode .debtor-card,
+    body.dark-mode .summary-card {
+        background: #1a202c !important;
+        border-color: #2d3748 !important;
+    }
+
+    body.dark-mode .floating-cart {
+        background: #374151 !important;
+        color: #e5e7eb !important;
+    }
+
+    body.dark-mode .cart-count {
+        background: #dc2626 !important;
+    }
+}
+
+/* ============================================================
+   SECTION 19: MOBILE NEOMORPHISM ADJUSTMENTS
+   Optimize neomorphism shadows and spacing for mobile
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Reduce shadow intensity on mobile for cleaner look */
+    :root {
+        --neo-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+        --neo-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+        --neo-shadow-elevated: 0 6px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Adjust card padding for mobile */
+    .category-card,
+    .profit-card,
+    .card,
+    .sales-card {
+        padding: 1rem;
+    }
+
+    /* Adjust button padding for mobile */
+    .btn-add,
+    .btn-delete,
+    .btn-back,
+    .action-btn {
+        padding: 0.75rem 1rem;
+        font-size: 14px !important;
+    }
+
+    /* Optimize form input height for mobile touch */
+    .form-input,
+    .price-input,
+    .qty-input {
+        min-height: 48px;
+        font-size: 16px !important;
+    }
+
+    /* Page sections on mobile */
+    .page > section,
+    .page > div {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Reduce header padding on mobile */
+    .main-page-header,
+    .page h2,
+    .page h3 {
+        padding: 0.75rem 1rem;
+        font-size: 1.3rem !important;
+        margin-bottom: 1rem;
+    }
+
+    /* Optimize table for mobile */
+    .inventory-table,
+    .price-table {
+        font-size: 13px;
+    }
+
+    .inventory-table td,
+    .price-table td,
+    .inventory-table th,
+    .price-table th {
+        padding: 0.75rem;
+    }
+
+    /* ============================================================
+       PROFIT PAGE - MOBILE FIX
+       Force inline grid-template-columns grids to stack
+       ============================================================ */
+    /* Catch both auto-fit AND auto-fill grids */
+    div[style*="grid-template-columns: repeat(auto-fill"],
+    div[style*="grid-template-columns: repeat(auto-fit"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Force 2-column inline grids inside profit cards to stack */
+    .profit-card div[style*="grid-template-columns: 1fr 1fr"],
+    .profit-summary div[style*="grid-template-columns: 1fr 1fr"],
+    .period-section div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Sale cards */
+    .sale-card {
+        padding: 16px !important;
+    }
+
+    .sale-card div[style*="font-size: 20px"] {
+        font-size: 16px !important;
+    }
+
+    /* Recent sales header */
+    .recent-sales-section > div:first-child {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    .btn-clear-history {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* ============================================================
+       INVENTORY ADD PRODUCT FORM - MOBILE FIX
+       ============================================================ */
+    .add-product-form div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .add-product-form input {
+        height: auto !important;
+        min-height: 50px !important;
+        padding: 14px 16px !important;
+        font-size: 16px !important;
+    }
+
+    .add-product-form .form-title {
+        font-size: 1.1rem !important;
+    }
+
+    /* ============================================================
+       DELETE DIALOG INLINE GRIDS - MOBILE FIX
+       ============================================================ */
+    #deleteConfirmOverlay div[style*="grid-template-columns: 1fr 1fr"],
+    #deleteConfirmStockOverlay div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    #deleteConfirmOverlay > div,
+    #deleteConfirmStockOverlay > div {
+        padding: 30px 20px !important;
+        max-width: 95% !important;
+    }
+
+    #deleteConfirmOverlay div[style*="display: flex"][style*="gap: 12px"],
+    #deleteConfirmStockOverlay div[style*="display: flex"][style*="gap: 12px"] {
+        flex-direction: column !important;
+    }
+
+    #deleteConfirmOverlay button,
+    #deleteConfirmStockOverlay button {
+        width: 100% !important;
+    }
+
+    /* ============================================================
+       DASHBOARD CLEANUP INDICATOR - MOBILE FIX
+       ============================================================ */
+    #transactionCleanupIndicator {
+        bottom: 80px !important;
+        right: 10px !important;
+        left: auto !important;
+        max-width: calc(100vw - 80px) !important;
+        font-size: 12px !important;
+        padding: 10px 14px !important;
+    }
+
+    /* Info modal inside dashboard */
+    #transactionCleanupIndicator + div div[style*="max-width: 500px"],
+    div[style*="max-width: 500px"][style*="border-radius: 20px"] {
+        max-width: 95% !important;
+        padding: 25px !important;
+        margin: 0 10px !important;
+    }
+
+    /* ============================================================
+       SETTINGS PAGE - MOBILE FIX
+       ============================================================ */
+    .settings-grid-container {
+        grid-template-columns: 1fr !important;
+        padding: 10px !important;
+    }
+
+    .stylish-card {
+        padding: 20px !important;
+    }
+
+    .control-group {
+        flex-direction: column !important;
+        gap: 12px !important;
+        text-align: center !important;
+    }
+
+    .stylish-input {
+        width: 100% !important;
+    }
+
+    .btn-save-modern {
+        width: 100% !important;
+        padding: 16px 24px !important;
+        font-size: 16px !important;
+    }
+
+    /* ============================================================
+       MODERN ALERTS/CONFIRMS - MOBILE FIX (profit.js & inventory.js)
+       ============================================================ */
+    .modern-alert-box,
+    .modern-confirm-box,
+    .success-dialog-box {
+        padding: 30px 24px 28px !important;
+        border-radius: 20px !important;
+        width: 92% !important;
+        max-width: none !important;
+    }
+
+    .modern-alert-icon-wrapper,
+    .modern-confirm-icon-wrapper,
+    .success-icon-wrapper {
+        width: 70px !important;
+        height: 70px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .modern-alert-icon,
+    .modern-confirm-icon,
+    .success-icon {
+        font-size: 38px !important;
+    }
+
+    .modern-alert-title,
+    .modern-confirm-title,
+    .success-title {
+        font-size: 20px !important;
+    }
+
+    .modern-alert-message,
+    .modern-confirm-message,
+    .success-message {
+        font-size: 14px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .modern-alert-btn,
+    .modern-confirm-btn,
+    .success-btn {
+        padding: 14px 20px !important;
+        font-size: 14px !important;
+        border-radius: 12px !important;
+    }
+
+    /* ============================================================
+       CALENDAR DATE MODAL - MOBILE FIXES (modal summary grids)
+       ============================================================ */
+    .modal-summary-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .best-sellers-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small screens - further reduce shadows */
+    :root {
+        --neo-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.04);
+        --neo-shadow-medium: 0 2px 4px rgba(0, 0, 0, 0.05);
+        --neo-shadow-elevated: 0 4px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Very compact cards on extra small screens */
+    .category-card,
+    .profit-card,
+    .card,
+    .sales-card {
+        padding: 0.75rem;
+    }
+
+    /* Smaller buttons on extra small screens */
+    .btn-add,
+    .btn-delete,
+    .btn-back {
+        padding: 0.5rem 0.75rem;
+        font-size: 13px !important;
+    }
+
+    /* Minimal form input height on extra small screens */
+    .form-input,
+    .price-input,
+    .qty-input {
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    /* Compact sections on extra small screens */
+    .page > section,
+    .page > div {
+        padding: 0.75rem;
+    }
+
+    /* Minimal table padding */
+    .inventory-table td,
+    .price-table td {
+        padding: 0.5rem;
+    }
+
+    .inventory-table th,
+    .price-table th {
+        padding: 0.75rem 0.5rem;
+        font-size: 12px;
+    }
+
+    /* Mobile cart overlay - now handled by JavaScript DOM element #cartOverlay in cart.js */
+    body.cart-open {
+        overflow: hidden !important;
+    }
+
+    /* Profit page - recent sales grid with smaller min width */
+    div[style*="minmax(350px"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Sale card compact on very small screens */
+    .sale-card div[style*="font-size: 16px"],
+    .sale-card div[style*="font-size: 20px"] {
+        font-size: 14px !important;
+    }
+
+    /* Price table - compact on very small screens */
+    .price-table-modern tr {
+        padding: 14px !important;
+    }
+
+    .price-table-modern td {
+        padding: 8px 0 !important;
+    }
+
+    .price-input,
+    .price-table-modern .cost-input,
+    .price-table-modern .sell-input {
+        width: 100px !important;
+        padding: 8px 10px !important;
+        font-size: 15px !important;
+    }
+
+    .profit-badge,
+    .margin-badge {
+        font-size: 13px !important;
+        padding: 5px 10px !important;
+    }
+
+    /* Cleanup indicator */
+    #transactionCleanupIndicator {
+        bottom: 75px !important;
+        right: 8px !important;
+        max-width: calc(100vw - 70px) !important;
+        padding: 8px 12px !important;
+        font-size: 11px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Delete dialogs even more compact */
+    #deleteConfirmOverlay > div,
+    #deleteConfirmStockOverlay > div {
+        padding: 24px 16px !important;
+        border-radius: 20px !important;
+    }
+
+    #deleteConfirmOverlay div[style*="font-size: 28px"],
+    #deleteConfirmStockOverlay div[style*="font-size: 28px"] {
+        font-size: 22px !important;
+    }
+
+    #deleteConfirmOverlay div[style*="width: 100px"],
+    #deleteConfirmStockOverlay div[style*="width: 120px"] {
+        width: 80px !important;
+        height: 80px !important;
+        font-size: 36px !important;
+    }
+
+    /* Period card availability info boxes */
+    .profit-card div[style*="padding: 12px 16px"],
+    .profit-card div[style*="padding: 10px 12px"] {
+        padding: 10px 12px !important;
+        font-size: 0.72rem !important;
+    }
+}
